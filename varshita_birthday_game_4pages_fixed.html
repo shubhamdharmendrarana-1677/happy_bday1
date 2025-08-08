@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Varshita 💖 Birthday Surprise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins&family=Roboto&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Roboto', sans-serif; scroll-behavior: smooth; background: none; }
+    .page { display: none; opacity: 0; transition: opacity 0.8s ease; min-height: 100vh; }
+    .page.active { display: block; opacity: 1; }
+
+    /* PAGE 1 */
+    #page1 { background-color: #8C68ED; color: #fff; }
+    .container { max-width: 400px; margin: auto; padding: 15px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 18px; }
+    .top-bar .left { font-size: 24px; cursor: pointer; }
+    .profile-header { display: flex; align-items: center; margin-bottom: 15px; }
+    .profile-pic { width: 90px; height: 90px; border-radius: 50%; border: 2px solid #999; object-fit: cover; }
+    .stats { display: flex; justify-content: space-around; flex: 1; margin-left: 20px; font-size: 14px; }
+    .stats div { text-align: center; }
+    .name { font-weight: bold; font-size: 16px; margin-bottom: 5px; }
+    .bio { font-size: 14px; line-height: 1.4; margin-bottom: 8px; }
+    .follow-btn { width: 100%; padding: 10px; background-color: #262626; color: #fff; border: none; border-radius: 6px; font-weight: bold; margin-top: 10px; cursor: pointer; transition: 0.3s ease; }
+    .follow-btn:hover { background-color: #3a3a3a; }
+
+    /* PAGE 2 */
+    #page2 { background: linear-gradient(135deg, #f9d5ec, #c6b4f5); color: #333; padding: 40px 20px; font-family: 'Poppins', sans-serif; }
+    #page2 .container2 { max-width: 700px; margin: auto; background: #ffffffd1; padding: 30px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    #page2 h1 { font-family: 'Great Vibes', cursive; font-size: 32px; text-align: center; color: #d63384; margin-bottom: 20px; }
+    .message p { margin-bottom: 15px; font-size: 16px; line-height: 1.7; }
+    .footer { text-align: center; margin-top: 30px; font-size: 14px; color: #555; }
+    .back-btn { display: inline-block; margin-top: 20px; background-color: #8C68ED; color: white; padding: 10px 20px; text-decoration: none; border-radius: 8px; font-weight: bold; transition: 0.3s ease; }
+    .back-btn:hover { background-color: #7a5bd4; }
+
+    /* PAGE 3 */
+    #page3 { background: linear-gradient(to top right, #ff9a9e, #fad0c4); display: flex; justify-content: center; align-items: center; flex-direction: column; color: #333; text-align: center; padding: 20px; }
+    #page3 h1 { font-size: 32px; margin-bottom: 20px; }
+    #page3 p { font-size: 18px; margin-bottom: 30px; }
+    .btn { background-color: #ff4d6d; color: white; padding: 12px 28px; border: none; border-radius: 30px; font-size: 16px; cursor: pointer; transition: 0.3s ease; }
+    .btn:hover { background-color: #e63956; transform: scale(1.05); }
+    .heart { font-size: 60px; color: red; animation: pulse 1s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+    /* PAGE 4 - GAME */
+    #page4 { background: linear-gradient(120deg, #ccefff, #e0f7fa, #f0faff); display: flex; justify-content: center; align-items: center; flex-direction: column; padding: 20px; position: relative; }
+    .card { background: rgba(255, 255, 255, 0.96); padding: 35px 30px; border-radius: 25px; box-shadow: 0 8px 30px rgba(0, 153, 255, 0.2); max-width: 450px; text-align: center; z-index: 10; }
+    #page4 h2 { font-family: 'Pacifico', cursive; font-size: 24px; color: #0077cc; margin-bottom: 20px; }
+    button { padding: 12px 22px; font-size: 16px; margin: 10px; border: none; border-radius: 30px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; }
+    .yes-btn { background-color: #0077cc; color: white; box-shadow: 0 5px 15px rgba(0, 153, 255, 0.3); }
+    .no-btn { background-color: #e0f7fa; color: #0077cc; border: 2px solid #0077cc; }
+    .yes-btn:hover { background-color: #005fa3; }
+    .no-btn:hover { background-color: #d0eff9; }
+    .final-msg { font-size: 22px; color: #005fa3; margin-top: 30px; font-family: 'Pacifico', cursive; }
+    .think-again { color: #d9534f; font-weight: bold; margin: 15px 0; font-size: 18px; display: none; }
+    .heart-game { width: 30px; height: 30px; position: absolute; animation: float 6s infinite; background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Blue_Heart_Emoji.png/600px-Blue_Heart_Emoji.png') no-repeat center; background-size: contain; z-index: 1; }
+    @keyframes float { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-800px) scale(1.5); opacity: 0; } }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div id="page1" class="page active">
+    <div class="container">
+      <div class="top-bar">
+        <div class="left">&#8592;</div>
+        <div class="center">varshita_228_</div>
+        <div class="right"><i class="fa-regular fa-bell"></i></div>
+      </div>
+      <div class="profile-header">
+        <img src="https://i.postimg.cc/H8XGn2CM/profile-pic.jpg" alt="Profile Picture" class="profile-pic">
+        <div class="stats">
+          <div><strong>1</strong><br>Posts</div>
+          <div><strong>228</strong><br>Followers</div>
+          <div><strong>219</strong><br>Following</div>
+        </div>
+      </div>
+      <div class="name">Varshita ❤️ My Everything🤍🕊️</div>
+      <div class="bio">
+        :-🎂 Happy Birthday My Angel 💖<br>
+        :- 👑 You shine even brighter than the moon 🌙 <br>
+        :-💌 You entered my life from Instagram & became everything...
+      </div>
+      <button class="follow-btn" onclick="goToPage(2)">Follow</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div id="page2" class="page">
+    <div class="container2">
+      <h1>Happy Birthday My Love 💌</h1>
+      <div class="message">
+        <p>Hey!! Main hoon tumhara Shubhu... 😊</p>
+        <p>Aaj se 414 days pehle — 20 August 2024 — humne pehli baar baat ki thi… 😺🩷</p>
+        <p>Aur aaj — 8 October 2025 — tumhara birthday hai... meri future wifey ka birthday 🥳😌❤️</p>
+        <p>Laxmi ji hai meri 💝🥹</p>
+        <p>Us din maine tumhari shaadi wali story ko "perfect" bola tha 😻, par mujhe kya pata tha ki ek din tum meri life ki perfect story ban jaogi 🤗.</p>
+        <p>Starting mein toh bas normal baatein hoti thi, thoda fun, thodi smile… 🧡 But dheere-dheere kuch change hone laga — dil judne laga, baaton mein depth aayi.</p>
+        <p>Pehle laga sirf attraction hoga 😀, par fir samajh aaya — jis ladki se sirf 2–3 baar mila hoon, usse itna attach hona... ye sirf attraction nahi ho sakta. Ye kuch aur hai… ye real love hai 🥹😘</p>
+        <p>Main bhi sure nahi tha, lekin jab maine tumhe mere saath genuinely happy dekha 😚 toh meri duniya bhi khush hone lagi 🤗</p>
+        <p>Tumhari wo smile 😊, tumhara cute sa gussa, har message mein wo warmth 😌 — sab kuch slowly addictive ban gaya... 😋</p>
+        <p>Varshu... mujhe hamari poori love story yaad hai — wo first baat 😇, wo Garba night 🥰💃, tumhari aankhon ka noor 🩵, aur uske baad jo feelings aayi... unhone meri duniya hi badal di 🥰</p>
+        <p>Haan, tum thoda kalesh karti ho 😄, par sach kahu toh tumhara gussa bhi mujhe pyaara lagta hai 😌 — kyuki usmein bhi tumhara haq hota hai mujhpar ❤️</p>
+        <p>Kabhi kabhi sochta hoon… ☺️ itni loyal, samajhdar, pyaari ladki — woh bhi meri? 😯😊 Tumhari loyalty toh meri RCB wali loyalty se bhi strong hai 😄❤️</p>
+        <p>Main bas yeh pray karta hoon — ki hum kabhi alag na ho, aur hamara bond ek pyare se husband-wife ke relation mein convert ho jaye 🫂🫀</p>
+        <p>Sach mein bacchha 🥹, I’m so blessed ki mujhe tum jaisi wifey mili 💝 Bohot saare sapne dekhe hain humne 🥹 Mujhe sirf tumhara saath chahiye 🫴😻</p>
+        <p>Bas sab kuch ho kar rahega 😊 Tum kabhi chod ke mat jaana babu 😔🤍</p>
+        <p>Agar main kabhi gusse mein bol du — “Chhod do mujhe, mujhe nahi chahiye tumhara saath...” toh ek kaam karna — zor se ek thappad lagana 🥲😊 aur hug kar lena 🫂 Shayad tab mujhe tumhari sabse zyada zarurat hogi 🤗</p>
+        <p>🎂 Happy Birthday meri jaan! ❤️ Tumhara har sapna poora ho, aur tum har saal meri zindagi ka sabse pyaara hissa bani raho 😊</p>
+      </div>
+      <div class="footer">
+        — Your Love, Shubhu 💍❤️<br>
+        <a href="#" class="back-btn" onclick="goToPage(3)">Sign Love Contract ✍️❤️</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div id="page3" class="page">
+    <div class="heart">❤️</div>
+    <h1>Are You Ready for the Game?</h1>
+    <p>This is not just a game... it's the start of our forever contract 💍✨</p>
+    <button class="btn" onclick="goToPage(4)">Yes, I'm Ready 💖</button>
+  </div>
+
+  <!-- PAGE 4 - GAME -->
+  <div id="page4" class="page">
+    <script>
+      for (let i = 0; i < 20; i++) {
+        let heart = document.createElement('div');
+        heart.className = 'heart-game';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+        heart.style.opacity = Math.random();
+        heart.style.top = 100 + Math.random() * 500 + 'px';
+        document.body.appendChild(heart);
+      }
+    </script>
+    <div class="card">
+      <h2 id="question">Loading...</h2>
+      <div class="think-again" id="thinkMsg">Think Again, My Love 🥺💔</div>
+      <div id="buttons">
+        <button class="yes-btn" onclick="handleAnswer(true)">Yes</button>
+        <button class="no-btn" onclick="handleAnswer(false)">No</button>
+      </div>
+      <div class="final-msg" id="final"></div>
+    </div>
+  </div>
+
+  <script>
+    function goToPage(num) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(p => p.classList.remove('active'));
+      document.getElementById(`page${num}`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (num === 4) showQuestion();
+    }
+
+    const questions = [
+      "1. Kya Varshu ji aap mere ho? 💙",
+      "2. Kya aap har kalesh ke baad sabse pehle hug dogi? 🤗",
+      "3. Kya aap future mein sirf meri hi wifey banogi? 👰💍",
+      "4. Kya aap roz at least ek Baar 'I love you' bologe? 💌",
+      "5. Final promise — Kya aap mere sath forever rahoge? ♾️💙"
+    ];
+    let current = 0;
+    const questionEl = document.getElementById("question");
+    const finalMsg = document.getElementById("final");
+    const thinkMsg = document.getElementById("thinkMsg");
+
+    function showQuestion() {
+      current = 0;
+      questionEl.innerText = questions[current];
+      thinkMsg.style.display = "none";
+      questionEl.style.display = "block";
+      document.getElementById("buttons").style.display = "block";
+      finalMsg.innerHTML = "";
+    }
+
+    function handleAnswer(isYes) {
+      if (!isYes) { thinkMsg.style.display = "block"; return; }
+      current++;
+      if (current < questions.length) {
+        showQuestionText();
+      } else {
+        questionEl.style.display = "none";
+        document.getElementById("buttons").style.display = "none";
+        thinkMsg.style.display = "none";
+        finalMsg.innerHTML = `💍 Contract Signed 💖<br>Now you're officially mine forever, Varshu 🥹✨<br>❤️`;
+      }
+    }
+
+    function showQuestionText() {
+      questionEl.innerText = questions[current];
+      thinkMsg.style.display = "none";
+    }
+  </script>
+</body>
+</html>
